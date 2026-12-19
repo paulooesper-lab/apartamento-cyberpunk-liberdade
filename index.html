@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Apartamento Liberdade 3D</title>
-<meta name="claude:search" content="Modelo 3D interativo de um studio na Liberdade, em São Paulo, com decoração clara inspirada em Cyberpunk: amarelo, azul e madeira. A pessoa gira a maquete, entra nos ambientes, desce a persiana rolô e vê a planta baixa e uma galeria de imagens dos ambientes. Também conhecido como maquete virtual, planta 3D, projeto de interiores.">
+<meta name="claude:search" content="Modelo 3D interativo de um studio na Liberdade, em São Paulo, com decoração clara inspirada em Cyberpunk: amarelo, azul e madeira. A pessoa gira a maquete, entra nos ambientes, desce as persianas rolô e vê a planta baixa e uma galeria de imagens dos ambientes. Também conhecido como maquete virtual, planta 3D, projeto de interiores.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Inter:wght@400;600&display=swap">
 <style>
@@ -33,18 +33,20 @@ figure{margin:0}figure img{width:100%;height:auto;display:block;aspect-ratio:3/2
 <header><h1>Apartamento Liberdade 3D</h1><p>Studio claro em São Paulo com decoração de Cyberpunk. Arraste para girar. Dentro dos ambientes, use as setas ou W A S D para andar.</p></header>
 <div id="vista" tabindex="0" role="application" aria-label="Modelo 3D do apartamento"><p id="carrega">Montando o apartamento…</p></div>
 <nav aria-label="Vistas do modelo">
-<button data-v="maquete">Maquete</button><button data-v="maquete2">Outro lado</button><button data-v="planta">De cima</button><button data-v="quarto">Da cozinha</button><button data-v="janela">Da janela</button><button data-v="trabalho">TV e mesa</button><button data-v="cafe">Café e katana</button><button data-v="cama">Cama</button><button data-v="lua">Lua</button><button data-v="varanda">Varanda</button><button data-v="varanda2">Neon</button><button data-v="gato">Gato</button><button data-v="cozinha">Cozinha</button><button data-v="entrada">Corredor</button><button data-v="armario">Armário</button><button data-v="banheiro">Box</button><button data-v="pia">Pia do banheiro</button>
-<button id="noite" aria-pressed="false">Noite</button><label for="persiana">Persiana <input id="persiana" type="range" min="0" max="100" value="35"></label></nav>
+<button data-v="maquete">Maquete</button><button data-v="maquete2">Outro lado</button><button data-v="planta">De cima</button><button data-v="quarto">Da cozinha</button><button data-v="janela">Da janela</button><button data-v="trabalho">TV e mesa</button><button data-v="cafe">Café e katana</button><button data-v="cama">Cama</button><button data-v="lua">Lua</button><button data-v="porta">Porta da varanda</button><button data-v="varanda">Varanda</button><button data-v="varanda2">Neon</button><button data-v="ralo">Piso e ralo</button><button data-v="gato">Gato</button><button data-v="cozinha">Cozinha</button><button data-v="entrada">Corredor</button><button data-v="armario">Armário</button><button data-v="banheiro">Box</button><button data-v="pia">Pia do banheiro</button>
+<button id="noite" aria-pressed="false">Noite</button><label>Rolô da porta, esquerda <input data-rolo="0" type="range" min="0" max="100" value="45"></label><label>Rolô da porta, direita <input data-rolo="1" type="range" min="0" max="100" value="12"></label><label>Rolô da janela <input data-rolo="2" type="range" min="0" max="100" value="35"></label></nav>
 <section class="az"><div><h2>Como deve ficar</h2><p>Imagens geradas por IA a partir das câmeras do modelo 3D.</p><div id="galeria">
 <figure><img src="foto_maquete.jpg" width="1200" height="800" loading="lazy" alt="Maquete completa"><figcaption>Maquete completa</figcaption></figure>
-<figure><img src="foto_quarto.jpg" width="1200" height="800" loading="lazy" alt="Da cozinha para as janelas"><figcaption>Da cozinha para as janelas</figcaption></figure>
+<figure><img src="foto_quarto.jpg" width="1200" height="800" loading="lazy" alt="Da cozinha para a varanda"><figcaption>Da cozinha para a varanda</figcaption></figure>
+<figure><img src="foto_porta.jpg" width="1200" height="800" loading="lazy" alt="Porta de correr da varanda com dois rolos"><figcaption>Porta de correr com o rolô dividido em dois</figcaption></figure>
 <figure><img src="foto_janela.jpg" width="1200" height="800" loading="lazy" alt="Da janela para a entrada"><figcaption>Da janela para a entrada</figcaption></figure>
-<figure><img src="foto_trabalho.jpg" width="1200" height="800" loading="lazy" alt="TV, vitrine, prateleiras e mesa"><figcaption>TV, vitrine, prateleiras e mesa</figcaption></figure>
+<figure><img src="foto_trabalho.jpg" width="1200" height="800" loading="lazy" alt="TV, vitrine, prateleiras e mesa"><figcaption>TV, vitrine, neon e mesa</figcaption></figure>
 <figure><img src="foto_cafe.jpg" width="1200" height="800" loading="lazy" alt="Café da manhã e moldura da katana"><figcaption>Café da manhã e moldura da katana</figcaption></figure>
 <figure><img src="foto_cama.jpg" width="1200" height="800" loading="lazy" alt="Cama e parede azul"><figcaption>Cama e parede azul</figcaption></figure>
 <figure><img src="foto_lua.jpg" width="1200" height="800" loading="lazy" alt="Lua de 30 cm e os bonecos"><figcaption>Lua de 30 cm e os bonecos</figcaption></figure>
-<figure><img src="foto_varanda.jpg" width="1200" height="800" loading="lazy" alt="Varanda com o gato"><figcaption>Varanda com o gato</figcaption></figure>
+<figure><img src="foto_varanda.jpg" width="1200" height="800" loading="lazy" alt="Varanda com o gato"><figcaption>Varanda aberta com o gato</figcaption></figure>
 <figure><img src="foto_varanda2.jpg" width="1200" height="800" loading="lazy" alt="Neon vertical da varanda"><figcaption>Neon vertical da varanda</figcaption></figure>
+<figure><img src="foto_ralo.jpg" width="1200" height="800" loading="lazy" alt="Da varanda para dentro do quarto"><figcaption>Da varanda para dentro, com o porcelanato</figcaption></figure>
 <figure><img src="foto_cozinha.jpg" width="1200" height="800" loading="lazy" alt="Cooktop, sugador e micro-ondas"><figcaption>Cooktop, sugador e micro-ondas</figcaption></figure>
 <figure><img src="foto_banheiro.jpg" width="1200" height="800" loading="lazy" alt="Banheiro"><figcaption>Banheiro</figcaption></figure>
 </div></div></section>
@@ -52,24 +54,25 @@ figure{margin:0}figure img{width:100%;height:auto;display:block;aspect-ratio:3/2
 <div class="folha"><svg id="baixa" viewBox="-75 -15 560 715" role="img" aria-label="Planta baixa com medidas aproximadas"></svg></div>
 <div><h2>Medidas tiradas da planta real</h2><p>O desenho da construtora não traz cotas escritas. Os números foram medidos sobre ele na escala 1:50, com erro de cerca de 5 cm. <strong>Confira com trena antes de encomendar marcenaria.</strong></p>
 <dl>
-<div><dt>Parede da TV</dt><dd>TV de 43 polegadas, vitrine de vidro fechada com os colecionáveis em cima, três prateleiras no canto e o mapa menor ao lado.</dd></div>
+<div><dt>Parede da TV</dt><dd>TV de 43 polegadas, vitrine de vidro fechada com os colecionáveis em cima, três prateleiras no canto e o mapa menor ao lado, com o neon verde AFTERLIFE em cima.</dd></div>
 <div><dt>Café da manhã</dt><dd>Mesinha de 52 × 50 cm com um banco. Acima dela, a moldura azul com a katana e a pistola em tamanho real.</dd></div>
 <div><dt>Cama</dt><dd>De casal, 1,38 × 1,88 m. À direita, criado-mudo com a lua de 30 cm e os dois bonecos.</dd></div>
-<div><dt>Varanda</dt><dd>Mesinha com duas cadeiras, neon vertical サイバーパンクシティ (“cyberpunk city”) e o gato impresso em 3D.</dd></div>
+<div><dt>Porta da varanda</dt><dd>De correr, com 2 folhas de vidro. A persiana rolô é dividida em duas, uma para cada metade. A janela ao lado da mesa tem a dela.</dd></div>
+<div><dt>Varanda</dt><dd>Aberta, sem vidro na fachada, com piso de porcelanato e ralo no canto. Mesinha com duas cadeiras, neon vertical サイバーパンクシティ (“cyberpunk city”) e o gato impresso em 3D.</dd></div>
 <div><dt>Mesa de trabalho</dt><dd>1,05 × 0,55 m, sobre rodízios, porque a janela estreita abre para dentro e passa por cima dela.</dd></div>
 <div><dt>Armário e sofá</dt><dd>Armário de 1,00 m com 2 portas de vidro e luz interna. Sofá de 1,30 m.</dd></div>
 <div><dt>Cozinha</dt><dd>Cooktop de 2 bocas perto da porta, com sugador. Micro-ondas em um nicho do armário amarelo, sobre a pia.</dd></div>
 </dl></div></div></section>
 <script>{
 const Y=6.25,s=[],r=(x,d,w,p,f,e='')=>s.push(`<rect x="${x*100}" y="${(Y-d-p)*100}" width="${w*100}" height="${p*100}" fill="${f}" stroke="#17202b" stroke-width="1.5" ${e}/>`),t=(x,d,v,o='')=>s.push(`<text x="${x*100}" y="${(Y-d)*100+5}" font-size="13" text-anchor="middle" ${o}>${v}</text>`),c=(x,d,q,f)=>s.push(`<circle cx="${x*100}" cy="${(Y-d)*100}" r="${q*100}" fill="${f}" stroke="#17202b" stroke-width="1.5"/>`),P='#17202b',p='style="font-size:11px"';
-r(0,0,4.12,4.7,'#f1dfc2');r(0,4.7,3.06,1.33,'#f1dfc2');r(0,0,1.33,2.19,'#d5dde2');r(3.12,4.88,1,.6,'#e3e6e8');
+r(0,0,4.12,4.7,'#f1dfc2');r(0,4.88,3.06,1.15,'#c9c7c1');for(let x=.6;x<3;x+=.6)s.push(`<path d="M${x*100} ${(Y-4.88)*100}V${(Y-6.03)*100}" stroke="#9b9892"/>`);s.push(`<path d="M0 ${(Y-5.48)*100}H306" stroke="#9b9892"/>`);r(0,4.88,.16,.16,P);r(.17,5.07,.15,.15,'#fff');r(0,0,1.33,2.19,'#d5dde2');r(3.12,4.88,1,.6,'#e3e6e8');
 [[-.18,-.18,.18,6.27],[4.12,-.18,.18,5.06],[-.18,-.18,2.6,.18],[3.24,-.18,.88,.18],[3.33,0,.79,.65],[1.33,0,.12,2.19],[0,0,.31,.82],[0,2.19,.61,.1],[1.3,2.19,.77,.1],[0,4.7,.44,.18],[2.66,4.7,.48,.18],[3.91,4.7,.21,.18]].forEach(a=>r(...a,P));
-r(0,6.03,3.06,.06,'#79aedb');r(3.02,4.88,.06,1.15,'#79aedb');r(3.14,4.76,.77,.06,'#79aedb');
+r(0,6,3.06,.03,'#fff');r(3.03,4.88,.03,1.15,'#fff');r(.44,4.74,2.22,.12,'#fff');r(.47,4.81,1.14,.04,'#79aedb');r(.69,4.75,1.14,.04,'#79aedb');r(.42,4.63,1.11,.04,'#fff');r(1.56,4.63,1.11,.04,'#fff');r(3.12,4.63,.81,.04,'#fff');r(3.14,4.76,.77,.06,'#79aedb');
 r(1.45,0,.61,1.43,'#f5c62c');r(1.52,.1,.46,.32,P);r(1.55,.82,.36,.46,'#fff');r(1.45,1.54,.62,.63,'#c9ccce');r(3.5,.67,.6,1,'#fff');r(.31,0,1.02,.86,'#79aedb');r(0,1.5,.45,.67,'#fff');r(0,.97,.55,.34,'#fff','rx="16"');
-r(.05,2.92,1.88,1.38,'#fff');r(1.24,2.92,.54,1.38,'#f5c62c');r(.02,4.32,.5,.36,'#fff');c(.19,4.5,.15,'#fff3cf');r(3.6,1.71,.52,.5,'#e0bd8c');c(3.36,1.96,.165,'#f5c62c');r(3.3,2.27,.82,1.3,'#fff','rx="14"');r(3.57,3.62,.55,1.05,'#e0bd8c');r(2.98,3.9,.5,.48,'#fff','rx="10"');r(4.06,2.95,.06,.98,P);
+r(.05,2.92,1.88,1.38,'#fff');r(1.24,2.92,.54,1.38,'#f5c62c');r(.02,4.32,.39,.3,'#fff');c(.18,4.48,.15,'#fff3cf');r(3.6,1.71,.52,.5,'#e0bd8c');c(3.36,1.96,.165,'#f5c62c');r(3.3,2.27,.82,1.3,'#fff','rx="14"');r(3.57,3.62,.55,1.05,'#e0bd8c');r(2.98,3.9,.5,.48,'#fff','rx="10"');r(4.06,2.95,.06,.98,P);
 c(1.15,5.5,.29,'#e0bd8c');r(.38,5.3,.4,.4,'#f5c62c');r(1.52,5.3,.4,.4,'#f5c62c');r(2.43,5.45,.38,.34,P);
 s.push(`<path d="M242 625V543A82 82 0 0 1 324 625" fill="none" stroke="#17202b" stroke-width="1.5"/>`);
-t(2.83,-.3,'Entrada');t(.83,.45,'Box');t(.9,1.75,'Banheiro');t(1.76,1.86,'Geladeira',p);t(1.74,1.05,'Pia');t(1.75,.26,'Cooktop','style="fill:#fff;font-size:11px"');t(3.8,1.16,'Armário');t(3.87,1.96,'Café');t(.65,3.61,'Cama de casal');t(3.66,2.9,'Sofá');t(3.84,4.1,'Mesa');t(3.23,4.14,'Cadeira',p);t(1.15,5.5,'Mesinha',p);t(2.62,5.62,'Gato','style="fill:#fff;font-size:11px"');t(1.5,4.98,'Varanda');t(.19,4.5,'Lua',p);t(3.62,5.18,'Ar-cond.',p);
+t(2.83,-.3,'Entrada');t(.83,.45,'Box');t(.9,1.75,'Banheiro');t(1.76,1.86,'Geladeira',p);t(1.74,1.05,'Pia');t(1.75,.26,'Cooktop','style="fill:#fff;font-size:11px"');t(3.8,1.16,'Armário');t(3.87,1.96,'Café');t(.65,3.61,'Cama de casal');t(3.66,2.9,'Sofá');t(3.84,4.1,'Mesa');t(3.23,4.14,'Cadeira',p);t(1.15,5.5,'Mesinha',p);t(2.62,5.62,'Gato','style="fill:#fff;font-size:11px"');t(1.9,4.96,'Varanda');t(.18,4.48,'Lua',p);t(.49,5.1,'Ralo',p);t(1.55,4.5,'Porta de correr, 2 rolôs',p);t(3.62,5.18,'Ar-cond.',p);
 const k=(x1,y1,x2,y2,v,h)=>s.push(`<path d="M${x1*100} ${(Y-y1)*100}L${x2*100} ${(Y-y2)*100}" stroke="#c22" stroke-width="1.5"/><text font-size="14" font-weight="600" text-anchor="middle" style="fill:#b01818" ${h?`x="${(x1+x2)*50}" y="${(Y-y1)*100-6}"`:`transform="translate(${x1*100-7} ${(Y*2-y1-y2)*50}) rotate(-90)"`}>${v}</text>`);
 k(0,-.6,4.12,-.6,'≈ 4,12 m',1);k(-.4,0,-.4,4.7,'≈ 4,70 m');k(-.4,4.88,-.4,6.03,'≈ 1,15 m');k(4.62,.67,4.62,1.67,'1,00 m');k(4.62,2.27,4.62,3.57,'1,30 m');k(4.62,3.62,4.62,4.67,'1,05 m');k(1.95,2.65,3.3,2.65,'≈ 1,35',1);
 document.getElementById('baixa').innerHTML=s.join('')}</script>

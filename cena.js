@@ -89,7 +89,13 @@ const quadro = (tex, x, y, d, w, h, lado, moldura = branco) => { const t = .025,
 
 // ---------- estrutura (medidas tiradas da planta 1:50) ----------
 const VF = 6.03; // fachada da varanda
-cx(-T, -.1, -T, W + 2 * T, .1, L + 2 * T, piso); cx(-T, -.1, L + T, 3.1 + T, .1, VF - L - T + .08, piso);
+cx(-T, -.1, -T, W + 2 * T, .1, L + 2 * T, piso); // varanda aberta: porcelanato 60 x 60 e ralo no canto da prumada de agua pluvial
+const porcT = tela(512, 512, (g, w, h) => { g.fillStyle = '#a9a7a2'; g.fillRect(0, 0, w, h); for (let i = 0; i < 900; i++) { g.fillStyle = `hsla(40 6% ${48 + rnd() * 30}% / .22)`; g.fillRect(rnd() * w, rnd() * h, 2 + rnd() * 14, 1 + rnd() * 5); } g.strokeStyle = '#74716c'; g.lineWidth = 6; g.strokeRect(0, 0, w, h); });
+const porcelanato = new THREE.MeshStandardMaterial({ map: porcT, roughness: .45 });
+cx(-T, -.1, L + T, 3.1 + T, .098, VF - L - T + .08, M('#8f8c86'));
+for (let x = -.02; x < 3.1; x += .6) for (let d = L + T; d < VF + .08; d += .6) cx(x, -.02, d, Math.min(.6, 3.1 - x), .02, Math.min(.6, VF + .08 - d), porcelanato);
+cx(.44, 0, L - .01, 2.22, .012, T + .02, M('#e4e1da', { roughness: .4 })); // soleira
+cx(.17, 0, 5.07, .15, .004, .15, inox); for (let i = 0; i < 5; i++) cx(.185, .003, 5.087 + i * .026, .12, .003, .01, preto); // ralo
 alvo = G.banheiro; cx(0, 0, 0, 1.33, .006, 2.24, M('#b4b2ac', { roughness: .5 }));
 alvo = G.esq; cx(-T, 0, -T, T, H, L + 2 * T, parede); cx(-T, 0, L + T, T, H, VF - L - T, parede); cx(0, 0, L + T, .12, H, .16, parede);
 alvo = G.dir; cx(W, 0, -T, T, H, L + 2 * T, parede); cx(3.33, 0, 0, .79, H, .65, parede);
@@ -107,25 +113,33 @@ const esquadria = (x, y, d, w, h, divs) => { const t = .045; cx(x, y, d, w, t, t
 esquadria(3.14, .26, L + .06, .77, 1.86, 1); cx(3.14, 1.05, L + .06, .77, .05, .045, grafite); cx(3.17, 1.12, L + .04, .02, .13, .03, preto);
 cx(3.12, -.1, L + T, 1.0 + T, .1, .62, cinza); rd(3.2, .02, 4.96, .78, .55, .3, .03, branco); for (let i = 0; i < 10; i++) cil(3.18 + i * .105, 0, 5.46, .007, 1.0, cinza); cx(3.12, 1.0, 5.45, 1.0, .03, .03, cinza);
 
-// varanda envidracada
+// porta de correr de 2 folhas: a esquerda fica fixa, a direita corre por cima dela
+{ const a = .44, v = 2.22, h = 2.12, f = v / 2 + .03, t = .055, abre = .8;
+  cx(a, h - .05, L + .04, v, .05, .12, grafite); cx(a, .012, L + .04, v, .02, .12, grafite); cx(a, 0, L + .04, .04, h, .12, grafite); cx(a + v - .04, 0, L + .04, .04, h, .12, grafite);
+  for (const [x, d] of [[a + .03, L + .11], [a + v - f - .03 - abre, L + .05]]) { cx(x, .03, d, f, t + .02, .04, grafite); cx(x, h - .05 - t, d, f, t, .04, grafite); cx(x, .03, d, t, h - .08, .04, grafite); cx(x + f - t, .03, d, t, h - .08, .04, grafite); cx(x + .02, .06, d + .017, f - .04, h - .13, .006, vidro); }
+  cx(a + v - .06 - abre - .035, .98, L + .035, .018, .22, .02, preto); }
+
+// varanda aberta, so com guarda-corpo
 alvo = G.fach;
 cx(-T, 2.4, VF - .06, 3.1 + T, H - 2.4, .14, parede); cx(3.02, 2.4, L + T, .1, H - 2.4, VF - L - T, parede);
-esquadria(0, 0, VF, 3.06, 2.4, 3); cx(3.04, 0, L + T, .045, .045, VF - L - T, grafite); cx(3.04, 2.355, L + T, .045, .045, VF - L - T, grafite); cx(3.06, 0, L + T, .006, 2.4, VF - L - T, vidro);
-for (let i = 0; i < 29; i++) cil(.05 + i * .106, 0, VF + .08, .007, 1.08, cinza); cx(0, 1.07, VF + .065, 3.1, .035, .035, cinza);
+for (const y of [1.07, .08]) { cx(0, y, VF - .015, 3.06, .035, .035, cinza); cx(3.03, y, L + T, .035, .035, VF - L - T, cinza); }
+for (let i = 0; i < 29; i++) cil(.05 + i * .106, 0, VF, .008, 1.08, cinza); for (let i = 1; i < 11; i++) cil(3.047, 0, L + T + i * .106, .008, 1.08, cinza);
+// cano de agua pluvial embutido no canto
+cx(0, 0, L + T, .16, H, .16, parede);
 
 // persiana rolo branca, de cima para baixo, com correntinha na lateral
 const persianas = [];
-const persiana = (x, topo, d, w, alt) => {
+const persiana = (x, topo, d, w, alt, esq) => { // esq: correntinha do lado esquerdo
   const rolo = cil(x + w / 2, topo - .05, d, .032, w, branco); rolo.rotation.z = Math.PI / 2; rolo.position.y = topo - .04;
   cx(x - .012, topo - .085, d - .04, .012, .085, .08, branco); cx(x + w, topo - .085, d - .04, .012, .085, .08, branco);
   const pano = por(new THREE.Mesh(new THREE.PlaneGeometry(w - .02, 1), persianaMat), x + w / 2, 1, d); const barra = cx(x + .01, 0, d - .012, w - .02, .028, .024, branco);
-  const pts = []; for (let i = 0; i <= 30; i++) { const a = i / 30 * Math.PI * 2; pts.push(new THREE.Vector3(x + w + .02 + Math.cos(a) * .018, topo - .6 + Math.sin(a) * .56, -d + .03)); }
+  const pts = []; for (let i = 0; i <= 30; i++) { const a = i / 30 * Math.PI * 2; pts.push(new THREE.Vector3((esq ? x - .02 : x + w + .02) + Math.cos(a) * .018, topo - .6 + Math.sin(a) * .56, -d + .03)); }
   const bolinha = new THREE.InstancedMesh(new THREE.SphereGeometry(.005, 6, 5), cinza, 90); const c = new THREE.CatmullRomCurve3(pts, true), m4 = new THREE.Matrix4(); for (let i = 0; i < 90; i++) { const p = c.getPointAt(i / 90); bolinha.setMatrixAt(i, m4.makeTranslation(p.x, p.y, p.z)); } alvo.add(bolinha);
   persianas.push(v => { const h = Math.max(.03, alt * v); pano.scale.y = h; pano.position.y = topo - .04 - h / 2; barra.position.y = topo - .04 - h; });
 };
-for (const i of [0, 1, 2]) persiana(.03 + i * 1.01, 2.4, VF - .07, .95, 2.34);
-alvo = G.jan; persiana(3.12, 2.3, L - .05, .81, 2.0);
-const descer = v => persianas.forEach(f => f(v));
+// porta da varanda: dois rolos independentes, um para cada metade
+alvo = G.jan; persiana(.42, 2.3, L - .05, 1.11, 2.25, true); persiana(1.56, 2.3, L - .05, 1.11, 2.25); persiana(3.12, 2.3, L - .05, .81, 2.0);
+const descer = (v, i) => persianas.forEach((f, k) => { if (i === undefined || i === k) f(v); }); // 0 e 1 = porta, 2 = janela da mesa
 
 // teto
 alvo = G.teto; const tetoM = M('#fbfaf7'); cx(-T, H, -T, W + 2 * T, .1, L + 2 * T, tetoM); cx(-T, H, L + T, 3.1 + T, .1, VF - L - T + .08, tetoM);
@@ -212,10 +226,10 @@ for (const d of [2.97, 3.63]) { const t = rd(.1, .56, d, .34, .4, .62, .09, bran
 const boneco = (x, y, d, h, cab, cas, cal, pele = '#e8bd9c') => { const r = h * .26; for (const s of [-1, 1]) cil(x, y, d + s * h * .08, h * .06, h * .24, M(cal)); cil(x, y + h * .22, d, h * .14, h * .28, M(cas), h * .1); for (const s of [-1, 1]) cil(x, y + h * .24, d + s * h * .16, h * .045, h * .22, M(cas)); bola(x, y + h * .7, d, r, M(pele)); const c = bola(x - Math.sign(x - 1) * 0, y + h * .78, d, r * 1.1, M(cab)); c.scale.set(1, .8, 1.02); return c; };
 
 // criado-mudo do lado da janela: lua de 30 cm e os dois bonecos
-rd(.02, 0, 4.32, .5, .46, .36, .02, branco); cx(.52, .3, 4.36, .012, .012, .28, amarelo);
-cil(.19, .46, 4.5, .07, .02, mad); const luaT = tela(512, 256, (g, w, h) => { g.fillStyle = '#fff3cf'; g.fillRect(0, 0, w, h); for (let i = 0; i < 90; i++) { const r = 4 + rnd() * 26; g.fillStyle = `rgba(150,130,95,${.08 + rnd() * .16})`; g.beginPath(); g.arc(rnd() * w, 20 + rnd() * (h - 40), r, 0, 7); g.fill(); } });
-const lua = por(new THREE.Mesh(new THREE.SphereGeometry(.15, 40, 28), new THREE.MeshStandardMaterial({ map: luaT, emissive: '#ffe9b0', emissiveMap: luaT, emissiveIntensity: .55, roughness: 1 })), .19, .63, 4.5); lua.castShadow = false;
-boneco(.42, .46, 4.42, .1, '#1c1c20', '#e6e02c', '#3b4a55'); boneco(.42, .46, 4.58, .1, '#e79fc9', '#d9dde3', '#4b4f5c', '#f3d3c4');
+rd(.02, 0, 4.32, .39, .46, .32, .02, branco); cx(.41, .3, 4.36, .012, .012, .28, amarelo);
+cil(.18, .46, 4.48, .07, .02, mad); const luaT = tela(512, 256, (g, w, h) => { g.fillStyle = '#fff3cf'; g.fillRect(0, 0, w, h); for (let i = 0; i < 90; i++) { const r = 4 + rnd() * 26; g.fillStyle = `rgba(150,130,95,${.08 + rnd() * .16})`; g.beginPath(); g.arc(rnd() * w, 20 + rnd() * (h - 40), r, 0, 7); g.fill(); } });
+const lua = por(new THREE.Mesh(new THREE.SphereGeometry(.15, 40, 28), new THREE.MeshStandardMaterial({ map: luaT, emissive: '#ffe9b0', emissiveMap: luaT, emissiveIntensity: .55, roughness: 1 })), .18, .63, 4.48); lua.castShadow = false;
+boneco(.37, .46, 4.4, .1, '#1c1c20', '#e6e02c', '#3b4a55'); boneco(.37, .46, 4.56, .1, '#e79fc9', '#d9dde3', '#4b4f5c', '#f3d3c4');
 alvo = G.esq; cil(.06, 1.35, 4.5, .045, .1, preto, .03);
 
 // ---------- sofa de 2 lugares (1,30) com a almofada do anexo ----------
@@ -239,11 +253,17 @@ cx(W - .05, 1.46, 2.1, .012, .82, .026, laminaM); cx(W - .052, 1.46, 2.12, .014,
 rd(W - .062, 1.78, 1.745, .035, .055, .28, .008, inox); cx(W - .06, 1.755, 1.76, .03, .03, .2, preto); rd(W - .06, 1.64, 1.945, .032, .14, .055, .008, preto).rotation.x = .25; cx(W - .064, 1.8, 1.8, .038, .012, .12, vermelho); cx(W - .055, 1.71, 1.9, .012, .012, .05, preto); cx(W - .063, 1.835, 1.8, .02, .025, .1, preto);
 arte(texto(['NC 2077'], 260, 70, '#ffffff', 54), W - .032, 1.32, 1.88, .2, .055, 'esquerda', true);
 
-// mapa reduzido, com o neon em cima
+// mapa reduzido, com o neon AFTERLIFE em cima
 quadro(mapaTex, W - .015, 1.42, 2.58, .42, .6, 'esquerda', amarelo);
 const neonTex = (w, h, f) => tela(w, h, (g) => { g.lineJoin = g.lineCap = 'round'; for (const [b, l] of [[38, 8], [16, 6], [0, 3]]) { g.shadowBlur = b; g.lineWidth = l; f(g, b === 0); } });
 const neon = (tex, x, y, d, w, h, lado) => { const m = arte(tex, x, y, d, w, h, lado, true); m.material = new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false, depthWrite: false }); return m; };
-neon(neonTex(700, 300, (g, n) => { g.shadowColor = '#ffd400'; g.strokeStyle = n ? '#fffbe0' : '#ffd21a'; g.font = fonte(150); g.textAlign = 'center'; g.strokeText('NIGHT CITY', 350, 175); g.beginPath(); g.moveTo(60, 225); g.lineTo(480, 225); g.lineTo(520, 255); g.lineTo(640, 255); g.stroke(); }), W - .03, 1.98, 2.58, .54, .23, 'esquerda');
+{ // tracos copiados do neon de referencia; placa de acrilico transparente recortada
+  const traco = (g, ...ps) => ps.forEach(p => { g.beginPath(); for (let i = 0; i < p.length; i += 2) g[i ? 'lineTo' : 'moveTo'](p[i] - 60, p[i + 1] - 165); g.stroke(); });
+  const t = tela(1330, 310, g => { g.lineJoin = g.lineCap = 'round'; const contorno = [105, 350, 280, 350, 465, 230, 1265, 245, 1325, 350, 470, 350, 400, 415, 278, 395];
+    g.lineWidth = 86; g.strokeStyle = 'rgba(150,215,165,.95)'; traco(g, contorno); g.lineWidth = 80; g.globalCompositeOperation = 'destination-out'; g.strokeStyle = '#000'; traco(g, contorno); g.globalCompositeOperation = 'source-over'; g.strokeStyle = g.fillStyle = 'rgba(215,245,220,.35)'; traco(g, contorno);
+    g.shadowColor = '#22e81c'; for (const [b, l, c] of [[40, 20, '#35e02b'], [18, 18, '#35e02b'], [0, 8, '#f0ffe9']]) { g.shadowBlur = b; g.lineWidth = l; g.strokeStyle = c;
+      traco(g, [122, 349, 275, 349, 278, 392, 466, 228, 402, 416, 472, 349, 1322, 349], [484, 322, 515, 247, 590, 247], [500, 285, 556, 285], [604, 247, 698, 247], [652, 247, 620, 322], [800, 247, 716, 247, 686, 322, 770, 322], [702, 285, 762, 285], [822, 247, 908, 247, 872, 285, 815, 285, 796, 322], [850, 285, 892, 322], [950, 247, 920, 322, 988, 322], [1042, 247, 1010, 322], [1042, 322, 1072, 247, 1152, 247], [1058, 285, 1122, 285], [1258, 247, 1174, 247, 1144, 322, 1226, 322], [1160, 285, 1220, 285]); } });
+  neon(t, W - .03, 1.99, 2.585, .68, .68 * 310 / 1330, 'esquerda'); }
 
 // TV de 43 polegadas (96 x 56 cm) no lugar marcado em vermelho
 const tvT = tela(960, 540, (g, w, h) => { const q = g.createLinearGradient(0, 0, 0, h); q.addColorStop(0, '#2b1b55'); q.addColorStop(.6, '#d9487a'); q.addColorStop(1, '#f6b13d'); g.fillStyle = q; g.fillRect(0, 0, w, h); g.fillStyle = '#ffe07a'; g.beginPath(); g.arc(680, 270, 80, 0, 7); g.fill(); for (let k = 0; k < 2; k++) for (let i = 0; i < 24; i++) { const b = (k ? 70 : 150) + rnd() * 190; g.fillStyle = k ? '#120d26' : '#3a2360'; g.fillRect(i * 41, h - b, 36, b); } });
@@ -276,7 +296,7 @@ cil(1.15, .72, 5.5, .29, .025, mad); cil(1.15, 0, 5.5, .02, .72, preto); cil(1.1
 for (const [x, s] of [[.58, -1], [1.72, 1]]) { rd(x - .2, .43, 5.3, .4, .04, .4, .015, amarelo); for (const a of [-.17, .17]) for (const b of [-.17, .17]) cil(x + a, 0, 5.5 + b, .011, .43, preto); for (const b of [-.17, .17]) cil(x + s * .18, .45, 5.5 + b, .011, .4, preto); rd(x + s * .18 - .012, .66, 5.31, .024, .2, .38, .01, amarelo); }
 alvo = G.esq;
 const jp = [...'サイバーパンクシティ'];
-neon(neonTex(260, 1640, (g, n) => { g.shadowColor = '#ff2e88'; g.strokeStyle = n ? '#fff0f7' : '#ff3d94'; g.font = '700 138px "Yu Gothic","Noto Sans JP",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; jp.forEach((c, i) => { g.save(); g.translate(130 + (c === 'ィ' ? 14 : 0), 100 + i * 158); if (c === 'ー') { g.rotate(Math.PI / 2); g.scale(1, -1); } g.strokeText(c, 0, 0); g.restore(); }); }), .02, 1.58, 5.5, .25, 1.56, 'direita');
+neon(neonTex(260, 1640, (g, n) => { g.shadowColor = '#ff2e88'; g.strokeStyle = n ? '#fff0f7' : '#ff3d94'; g.font = '700 138px "Yu Gothic","Noto Sans JP",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; jp.forEach((c, i) => { g.save(); g.translate(130 + (c === 'ィ' ? 14 : 0), 100 + i * 158); if (c === 'ー') { g.rotate(Math.PI / 2); g.scale(1, -1); } g.strokeText(c, 0, 0); g.restore(); }); }), .02, 1.58, 5.74, .25, 1.56, 'direita');
 alvo = G.varanda;
 { const x = 2.62, d = 5.62, y = .34, p = M('#b7a6a0', { roughness: .85 }), e = M('#4a3f41', { roughness: .85 }), o = M('#f0c23a', { roughness: .2 }); rd(x - .19, 0, d - .17, .38, .34, .34, .02, preto); cx(x - .192, .29, d - .172, .384, .015, .344, amarelo);
   const el3 = (a, b, c, r, sx, sy, sz, m) => { const q = bola(x + a, y + b, d + c, r, m); q.scale.set(sx, sy, sz); return q; };
@@ -289,7 +309,8 @@ const ceu = new THREE.HemisphereLight('#ffffff', '#f1e6d4', .78); scene.add(ceu)
 const amb = new THREE.AmbientLight('#ffffff', .22); scene.add(amb);
 const sol = new THREE.DirectionalLight('#fff1d6', 1.15); sol.position.set(3.4, 5.2, -11); sol.target.position.set(2.1, 0, -2.6); sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048); Object.assign(sol.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 1, far: 18 }); sol.shadow.bias = -.0006; sol.shadow.normalBias = .02; scene.add(sol, sol.target);
 const lamp = [[2.7, 2.45, 1.2, .45], [2.0, 2.45, 3.6, .5], [.7, 2.35, 1.3, .4], [.35, 1.35, 3.6, .2], [1.6, 2.3, 5.4, .25]].map(([x, y, d, i]) => { const l = new THREE.PointLight('#ffe9c4', i, 5, 1.6); l.position.set(x, y, -d); l.userData.i = i; scene.add(l); return l; });
-const fundo = por(new THREE.Mesh(new THREE.PlaneGeometry(13, 5.5), new THREE.MeshBasicMaterial({ map: tela(1024, 512, (g, w, h) => { const q = g.createLinearGradient(0, 0, 0, h); q.addColorStop(0, '#9fcbee'); q.addColorStop(1, '#eaf4fb'); g.fillStyle = q; g.fillRect(0, 0, w, h); for (let k = 0; k < 2; k++) for (let i = 0; i < 34; i++) { const b = (k ? 70 : 130) + rnd() * 130, x = i * 31 - 8; g.fillStyle = k ? `hsl(35 14% ${78 + rnd() * 12}%)` : `hsl(210 22% ${80 + rnd() * 8}%)`; g.fillRect(x, h - b, 28, b); g.fillStyle = 'rgba(70,90,110,.22)'; for (let y = h - b + 8; y < h; y += 11) for (let z = 4; z < 24; z += 8) g.fillRect(x + z, y, 4, 5); } }) })), 2.0, 1.6, 9.2); fundo.castShadow = false;
+// cidade em meia volta, para aparecer tambem de lado na varanda aberta
+const fundo = por(new THREE.Mesh(new THREE.CylinderGeometry(9, 9, 9, 48, 1, true, Math.PI * .35, Math.PI * 1.3), new THREE.MeshBasicMaterial({ side: THREE.BackSide, map: tela(1024, 512, (g, w, h) => { const q = g.createLinearGradient(0, 0, 0, h); q.addColorStop(0, '#9fcbee'); q.addColorStop(1, '#eaf4fb'); g.fillStyle = q; g.fillRect(0, 0, w, h); for (let k = 0; k < 2; k++) for (let i = 0; i < 34; i++) { const b = (k ? 70 : 130) + rnd() * 130, x = i * 31 - 8; g.fillStyle = k ? `hsl(35 14% ${78 + rnd() * 12}%)` : `hsl(210 22% ${80 + rnd() * 8}%)`; g.fillRect(x, h - b, 28, b); g.fillStyle = 'rgba(70,90,110,.22)'; for (let y = h - b + 8; y < h; y += 11) for (let z = 4; z < 24; z += 8) g.fillRect(x + z, y, 4, 5); } }) })), 2.0, 1.2, 5); fundo.castShadow = false; fundo.material.map.wrapS = THREE.RepeatWrapping; fundo.material.map.repeat.x = 3;
 const noite = on => { scene.background.set(on ? '#1b2740' : '#cfe3f3'); ceu.intensity = on ? .2 : .78; amb.intensity = on ? .12 : .22; sol.intensity = on ? 0 : 1.15; lamp.forEach(l => l.intensity = l.userData.i * (on ? 1.9 : 1)); fundo.material.color.set(on ? '#2a3860' : '#ffffff'); };
 
 // ---------- cameras ----------
@@ -300,7 +321,7 @@ const VISTAS = {
   entrada: [[2.75, 1.5, 3.75], [2.55, 1.12, .4], 64],
   cozinha: [[3.2, 1.5, 2.25], [1.6, 1.22, .55], 66], trabalho: [[1.3, 1.5, 3.3], [4.1, 1.28, 3.35], 72], cafe: [[2.25, 1.5, 2.6], [4.05, 1.3, 1.72], 64],
   armario: [[2.3, 1.45, 2.2], [3.8, 1.1, 1.05], 66], cama: [[2.6, 1.55, 4.6], [.35, .95, 3.15], 74], lua: [[1.15, 1.12, 4.1], [.2, .68, 4.52], 48],
-  varanda: [[2.35, 1.55, 3.5], [1.4, 1.05, 5.6], 72], varanda2: [[2.85, 1.5, 5.0], [.2, 1.12, 5.6], 72], gato: [[1.55, 1.05, 5.05], [2.7, .62, 5.65], 52],
+  varanda: [[2.35, 1.55, 3.5], [1.4, 1.05, 5.6], 72], varanda2: [[2.85, 1.5, 5.0], [.2, 1.12, 5.6], 72], porta: [[2.35, 1.5, 2.45], [1.75, 1.12, 4.7], 66], ralo: [[2.95, 1.75, 5.95], [.75, .75, 4.95], 74], gato: [[1.55, 1.05, 5.05], [2.7, .62, 5.65], 52],
   banheiro: [[.95, 1.5, 2.55], [.8, 1.05, .3], 62], pia: [[1.2, 1.5, .78], [.2, .95, 1.85], 72]
 };
 let atual = 'maquete';
@@ -317,7 +338,7 @@ const desenhar = () => {
 };
 const laco = () => { desenhar(); requestAnimationFrame(laco); };
 document.querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => ir(b.dataset.v)));
-const ctl = document.getElementById('persiana'); ctl.addEventListener('input', () => descer(ctl.value / 100)); descer(ctl.value / 100);
+document.querySelectorAll('[data-rolo]').forEach(c => { const f = () => descer(c.value / 100, +c.dataset.rolo); c.addEventListener('input', f); f(); });
 const bn = document.getElementById('noite'); bn.addEventListener('click', () => { const on = bn.getAttribute('aria-pressed') !== 'true'; bn.setAttribute('aria-pressed', on); noite(on); });
 ir('maquete'); laco(); document.getElementById('carrega').hidden = true;
 // usado para exportar imagens e o arquivo .glb
